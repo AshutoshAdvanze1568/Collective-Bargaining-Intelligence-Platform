@@ -1,0 +1,175 @@
+{
+  "document": "191106_2026.pdf",
+  "pdf_sha256": "497c4c2cc629416ca63232889635003b1cc4b27cebeebaae2b2f761c336fb59c",
+  "scope": "Appendix A, page 38; grouped salary classifications; annual rate unit supported by Article 23",
+  "expected_wages": [
+    {
+      "job_title": "1st Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2023-01-01",
+      "rate": 109824,
+      "rate_unit": "year",
+      "base_rate_percentage": 100,
+      "source_page": 38
+    },
+    {
+      "job_title": "1st Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2024-01-01",
+      "rate": 113393,
+      "rate_unit": "year",
+      "base_rate_percentage": 100,
+      "source_page": 38
+    },
+    {
+      "job_title": "1st Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2025-01-01",
+      "rate": 116955,
+      "rate_unit": "year",
+      "base_rate_percentage": 100,
+      "source_page": 38
+    },
+    {
+      "job_title": "2nd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2023-01-01",
+      "rate": 98842,
+      "rate_unit": "year",
+      "base_rate_percentage": 90,
+      "source_page": 38
+    },
+    {
+      "job_title": "2nd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2024-01-01",
+      "rate": 102054,
+      "rate_unit": "year",
+      "base_rate_percentage": 90,
+      "source_page": 38
+    },
+    {
+      "job_title": "2nd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2025-01-01",
+      "rate": 105259,
+      "rate_unit": "year",
+      "base_rate_percentage": 90,
+      "source_page": 38
+    },
+    {
+      "job_title": "3rd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2023-01-01",
+      "rate": 87858,
+      "rate_unit": "year",
+      "base_rate_percentage": 80,
+      "source_page": 38
+    },
+    {
+      "job_title": "3rd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2024-01-01",
+      "rate": 90713,
+      "rate_unit": "year",
+      "base_rate_percentage": 80,
+      "source_page": 38
+    },
+    {
+      "job_title": "3rd Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2025-01-01",
+      "rate": 93564,
+      "rate_unit": "year",
+      "base_rate_percentage": 80,
+      "source_page": 38
+    },
+    {
+      "job_title": "4th Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2023-01-01",
+      "rate": 76877,
+      "rate_unit": "year",
+      "base_rate_percentage": 70,
+      "source_page": 38
+    },
+    {
+      "job_title": "4th Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2024-01-01",
+      "rate": 79374,
+      "rate_unit": "year",
+      "base_rate_percentage": 70,
+      "source_page": 38
+    },
+    {
+      "job_title": "4th Class Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2025-01-01",
+      "rate": 81868,
+      "rate_unit": "year",
+      "base_rate_percentage": 70,
+      "source_page": 38
+    },
+    {
+      "job_title": "Probationary Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2023-01-01",
+      "rate": 65894,
+      "rate_unit": "year",
+      "base_rate_percentage": 60,
+      "source_page": 38
+    },
+    {
+      "job_title": "Probationary Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2024-01-01",
+      "rate": 68035,
+      "rate_unit": "year",
+      "base_rate_percentage": 60,
+      "source_page": 38
+    },
+    {
+      "job_title": "Probationary Firefighter/Fire Inspector/Public Educator",
+      "effective_date": "2025-01-01",
+      "rate": 70173,
+      "rate_unit": "year",
+      "base_rate_percentage": 60,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2023-01-01",
+      "rate": 127396,
+      "rate_unit": "year",
+      "base_rate_percentage": 116,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2023-12-31",
+      "rate": 129591,
+      "rate_unit": "year",
+      "base_rate_percentage": 118,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2024-01-01",
+      "rate": 133804,
+      "rate_unit": "year",
+      "base_rate_percentage": 118,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2024-12-31",
+      "rate": 134938,
+      "rate_unit": "year",
+      "base_rate_percentage": 119,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2025-01-01",
+      "rate": 139175,
+      "rate_unit": "year",
+      "base_rate_percentage": 119,
+      "source_page": 38
+    },
+    {
+      "job_title": "Captain/Training Officer/Captain (Fire Prevention)",
+      "effective_date": "2025-12-31",
+      "rate": 140346,
+      "rate_unit": "year",
+      "base_rate_percentage": 120,
+      "source_page": 38
+    }
+  ]
+}

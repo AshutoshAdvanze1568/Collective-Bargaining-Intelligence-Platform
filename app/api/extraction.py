@@ -136,7 +136,7 @@ def _build_response(
         response.structured_status = "completed"
 
         response.structured_quality_status = (
-            structured["quality_validation"]["validation_status"]
+            structured["quality_validation"]["status"]
         )
 
         logger.info(

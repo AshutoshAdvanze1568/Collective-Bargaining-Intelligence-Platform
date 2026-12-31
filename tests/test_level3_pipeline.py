@@ -1,10 +1,15 @@
 """Wage parsing, segmentation, concurrency, retries, checkpoints, API and storage."""
+
 import asyncio
 import json
+from datetime import date
 from uuid import uuid4
 
 import httpx
 import pytest
+
+from app.services.domain_validator import _wage_cell_issues
+from tests.level3_fixtures import table
 
 from app.config import Level3Settings
 from app.dependencies import get_extractor_factory, get_storage
@@ -12,12 +17,20 @@ from app.main import app
 from app.services.content_cleaner import build_content_json
 from app.services.domain_extractor import DomainExtractionError, DomainExtractor
 from app.services.domain_segmenter import segment
+from app.services.domain_validator import Rejection, validate, _evidence_dates
 from app.services.llm_client import FatalModelError, OpenAIClient
 from app.services.source_index import build_index
 from app.services.wage_extractor import extract_wages
 from tests.conftest import make_pdf
 from tests.level3_fixtures import WAGE_ROWS, FakeModel, record, run, table, text_page
+from app.services.domain_validator import _wage_association_issues
+from app.services.wage_extractor import extract_wages, build_wage_cell_index
+from decimal import Decimal
 
+from app.services.domain_validator import (
+    _value_issues,
+    _wage_adjustment_issues,
+)
 
 def wage_page(rows, number=1, caption="Hourly wage rates", **extra):
     return {"page_number": number, "content": [{"text": caption}, table(rows, **extra)]}
@@ -182,19 +195,20 @@ def upload(api):
                     data={"authorize_adobe_processing": "true", "authorize_level3_processing": "true"}).json()
 
 
-def test_api_level3_and_versioned_rerun(api, adobe, storage):
+def test_api_level3_and_rerun_without_backup(api, adobe, storage):
     body = upload(api)
     assert body["structured_status"] == "completed", body
     url = body["structured_url"]
-    assert api.get(url).json()["schema_version"] == "1.1"
+    assert api.get(url).json()["schema_version"] == "2.0"
     assert api.get(body["content_url"]).status_code == 200
     assert api.post(url).status_code == 403
     allowed = {"authorize_level3_processing": "true"}
     assert api.post(url, data=allowed).status_code == 409
     assert api.post(url, data={**allowed, "replace": "true"}).status_code == 200
     names = [p.name for p in storage.path_for(body["document_id"]).parent.iterdir()]
-    assert {"a_structured.json", "a_structured.v1.json"} <= set(names) and adobe.calls == 1
-
+    assert "a_structured.json" in names
+    assert not any(name.startswith("a_structured.v") for name in names)
+    assert adobe.calls == 1
 
 def test_document_saved_without_level2_file_can_still_run(api, storage):
     body = upload(api)
@@ -226,3 +240,377 @@ def test_batch_endpoint_runs_level3(api):
     body = api.post("/api/v1/extract/batch", files=files, data={
         "authorize_adobe_processing": "true", "authorize_level3_processing": "true"}).json()
     assert [r["structured_status"] for r in body["results"]] == ["completed", "completed"]
+
+
+@pytest.mark.parametrize("category, data", [
+    ("wages", {"job_title": "Captain", "rate": 0, "rate_unit": "hour"}),
+    ("wages", {"job_title": "All employees", "rate": 25}),
+    ("job_classifications", {"job_title": "All employees"}),
+    ("job_classifications", {"job_title": "Eligible employees"}),
+])
+def test_invalid_business_records_are_rejected(category, data):
+    index = build_index({
+        "pages": [text_page(1, "Employees receive compensation.")]
+    })
+    candidate = record(category, data, "P001-B001")
+
+    with pytest.raises(Rejection) as error:
+        validate(index, candidate)
+
+    assert error.value.kind == "semantic"
+
+
+def test_valid_job_title_and_positive_wage_are_preserved():
+    index = build_index({
+        "pages": [
+            text_page(
+                1,
+                "Maintenance Worker $30.00 per hour from January 1, 2025."
+            )
+        ]
+    })
+    candidate = record("wages", {
+        "job_title": "Maintenance Worker",
+        "rate": 30,
+        "rate_unit": "hour",
+        "effective_date": "2025-01-01",
+    }, "P001-B001")
+
+    result = validate(index, candidate)
+
+    assert result["rate"] == 30
+    assert result["approved_for_benchmarking"] is True
+
+
+def test_zero_wage_adjustment_is_preserved():
+    index = build_index({
+        "pages": [text_page(1, "The negotiated wage increase is 0%.")]
+    })
+    candidate = record("wage_adjustments", {
+        "category": "general wage increase",
+        "adjustment_percentage": 0,
+    }, "P001-B001")
+
+    result = validate(index, candidate)
+
+    assert result["adjustment_percentage"] == 0
+
+
+@pytest.mark.parametrize("text, expected", [
+    (
+        "January 1 to December 30, 2023",
+        {date(2023, 1, 1), date(2023, 12, 30)},
+    ),
+    (
+        "January 1 to December 30, 2025",
+        {date(2025, 1, 1), date(2025, 12, 30)},
+    ),
+    (
+        "Effective January 1, 2024",
+        {date(2024, 1, 1)},
+    ),
+    (
+        "No effective date specified",
+        set(),
+    ),
+])
+
+def test_evidence_date_resolution(text, expected):
+    index = build_index({"pages": [text_page(1, text)]})
+
+    assert _evidence_dates(index.units) == expected
+
+
+def test_salary_period_dates_are_supported():
+    index = build_index({
+        "pages": [
+            text_page(
+                1,
+                "January 1 to December 30, 2025",
+                "Maintenance Worker $30.00 per hour",
+            )
+        ]
+    })
+    candidate = {
+        "category": "wages",
+        "data": {
+            "job_title": "Maintenance Worker",
+            "rate": 30,
+            "rate_unit": "hour",
+            "effective_date": "2025-01-01",
+        },
+        "source_ids": ["P001-B001", "P001-B002"],
+    }
+
+    result = validate(index, candidate)
+
+    assert result["effective_date"] == "2025-01-01"
+    assert result["approved_for_benchmarking"] is True
+
+    candidate["data"]["effective_date"] = "2026-01-01"
+    result = validate(index, candidate)
+
+    assert result["approved_for_benchmarking"] is False
+    assert any(
+        "effective_date" in issue
+        for issue in result["validation_issues"]
+    )
+
+@pytest.mark.parametrize("rate, row, column, table_id, expected_valid", [
+    (30, 2, 1, "T-1-2", True),
+    (35, 2, 1, "T-1-2", False),
+    (30, 2, 2, "T-1-2", False),
+    (30, 99, 1, "T-1-2", False),
+    (30, 2, 99, "T-1-2", False),
+    (30, 2, -1, "T-1-2", False),
+    (30, 2, 1, "T-99-99", False),
+    (90, 2, 3, "T-1-2", False),
+])
+def test_wage_source_cell_validation(
+    rate, row, column, table_id, expected_valid
+):
+    rows = [
+        ["Classification", "2025", "2026", "Differential"],
+        ["Maintenance Worker", "$30.00", "$32.00", "90%"],
+    ]
+
+    index = build_index({
+        "pages": [{
+            "page_number": 1,
+            "content": [
+                {"text": "Hourly wage rates"},
+                table(rows),
+            ],
+        }]
+    })
+
+    wage = {
+        "job_title": "Maintenance Worker",
+        "rate": rate,
+    }
+
+    cell = {
+        "table_id": table_id,
+        "row": row,
+        "column": column,
+    }
+
+    issues = _wage_cell_issues(wage, index.units, cell)
+
+    assert (not issues) == expected_valid
+
+
+def test_missing_wage_source_cell():
+    issues = _wage_cell_issues({"rate": 30}, [], None)
+
+    assert issues == ["Wage source cell not established"]
+
+@pytest.fixture
+def wage_association_fixture():
+    rows = [
+        ["Classification", "January 1, 2025", "January 1, 2026"],
+        ["Maintenance Worker", "$30.00", "$32.00"],
+        ["Supervisor", "$40.00", "$42.00"],
+    ]
+
+    index = build_index({
+        "pages": [{
+            "page_number": 1,
+            "content": [
+                {"text": "Hourly wage rates"},
+                table(rows),
+            ],
+        }]
+    })
+
+    parsed = extract_wages(index)
+    lookup = build_wage_cell_index(parsed)
+
+    assert len(parsed.candidates) == 4
+
+    return index, parsed.candidates[0], lookup
+
+
+@pytest.mark.parametrize("field, value", [
+    ("job_title", "Supervisor"),
+    ("rate", 40),
+    ("effective_date", "2026-01-01"),
+    ("effective_until", "2027-12-31"),
+    ("rate_unit", "year"),
+    ("pay_step", "Step 2"),
+    ("pay_grade", "Grade 3"),
+    ("job_code", "ABC123"),
+])
+def test_incorrect_wage_association(
+    wage_association_fixture, field, value
+):
+    _, candidate, lookup = wage_association_fixture
+
+    data = dict(candidate["data"])
+    data[field] = value
+
+    issues = _wage_association_issues(
+        data, candidate["cell"], lookup
+    )
+
+    assert any(field in issue for issue in issues)
+
+
+def test_correct_wage_association(wage_association_fixture):
+    _, candidate, lookup = wage_association_fixture
+
+    issues = _wage_association_issues(
+        candidate["data"], candidate["cell"], lookup
+    )
+
+    assert issues == []
+
+
+def test_ambiguous_wage_association(wage_association_fixture):
+    _, candidate, lookup = wage_association_fixture
+
+    cell = candidate["cell"]
+    key = (cell["table_id"], cell["row"], cell["column"])
+
+    lookup[key].append(candidate)
+
+    issues = _wage_association_issues(
+        candidate["data"], cell, lookup
+    )
+
+    assert issues == ["Ambiguous deterministic wage cell mapping"]
+
+
+def test_wage_association_validator_integration(
+    wage_association_fixture
+):
+    index, candidate, lookup = wage_association_fixture
+
+    candidate = {
+        **candidate,
+        "data": {
+            **candidate["data"],
+            "effective_date": "2026-01-01",
+            "wage_year": 2026,
+        },
+    }
+
+    result = validate(
+        index, candidate, wage_cell_index=lookup
+    )
+
+    assert result["approved_for_benchmarking"] is False
+    assert any(
+        "effective_date conflicts" in issue
+        for issue in result["validation_issues"]
+    )
+
+@pytest.mark.parametrize("percentage", [0, 3, 5.5])
+def test_valid_negotiated_wage_increase(percentage):
+    record = {
+        "category": "Negotiated wage increase",
+        "adjustment_percentage": percentage,
+    }
+
+    assert _wage_adjustment_issues(record, []) == []
+
+
+@pytest.mark.parametrize("description", [
+    "Salary differential",
+    "Officer differential",
+    "116% of the reference salary",
+    "Classification differential",
+    "Base rate percentage",
+])
+def test_salary_differential_misclassification(description):
+    record = {
+        "category": description,
+        "adjustment_percentage": 116,
+    }
+
+    issues = _wage_adjustment_issues(record, [])
+
+    assert any(
+        "salary differential classified as a wage adjustment" in issue
+        for issue in issues
+    )
+
+
+def test_adjustment_without_amount_or_percentage():
+    record = {
+        "category": "Wage adjustment",
+    }
+
+    issues = _wage_adjustment_issues(record, [])
+
+    assert "Wage adjustment amount or percentage not established" in issues
+
+
+@pytest.mark.parametrize("percentage", [90, 100, 116, 120])
+def test_valid_structured_salary_differential(percentage):
+    record = {
+        "measures": [
+            {
+                "metric": "salary_differential",
+                "value": percentage,
+                "unit": "percent",
+            }
+        ]
+    }
+
+    issues = _value_issues(
+        record,
+        {Decimal(str(percentage))},
+        set(),
+    )
+
+    assert issues == []
+
+
+def test_unsupported_structured_salary_differential():
+    record = {
+        "measures": [
+            {
+                "metric": "salary_differential",
+                "value": 125,
+                "unit": "percent",
+            }
+        ]
+    }
+
+    issues = _value_issues(
+        record,
+        {Decimal("116")},
+        set(),
+    )
+
+    assert issues == [
+        "measures[0].value=125 is not stated in the cited text"
+    ]
+
+
+def test_multiple_structured_measures():
+    record = {
+        "measures": [
+            {
+                "metric": "salary_differential",
+                "value": 116,
+                "unit": "percent",
+            },
+            {
+                "metric": "weekly_hours",
+                "value": 45,
+                "unit": "hour",
+            },
+        ]
+    }
+
+    issues = _value_issues(
+        record,
+        {Decimal("116"), Decimal("40")},
+        set(),
+    )
+
+    assert issues == [
+        "measures[1].value=45 is not stated in the cited text"
+    ]
