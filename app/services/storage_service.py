@@ -187,17 +187,36 @@ class StorageService:
         if target.is_symlink() or (target.exists() and not replace):
             raise AppError("DOMAIN_ALREADY_EXISTS", "Level 3 output already exists.", "domain_storage", 409)
 
-    def save_domain(self, document_id: str, data: dict[str, Any], replace: bool = False) -> Path:
-        """Persist only Level 3. A replaced result is kept as _structured.v<n>.json."""
+
+    def save_domain(
+        self,
+        document_id: str,
+        data: dict[str, Any],
+        replace: bool = False
+    ) -> Path:
+        """Persist only the latest Level 3 V2.0 JSON."""
+
         self.ensure_domain_writable(document_id, replace)
+
         target = self._domain_target(document_id)
-        text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)
-        if target.exists():
-            version = 1
-            while (archived := target.with_suffix(f".v{version}.json")).exists():
-                version += 1
-            self._write(archived, target.read_bytes())
+
+        if data.get("schema_version") != "2.0":
+            raise AppError(
+                "INVALID_DOMAIN_SCHEMA",
+                "Only Level 3 schema version 2.0 is supported.",
+                "domain_storage",
+                500
+            )
+
+        text = json.dumps(
+            data,
+            ensure_ascii=False,
+            indent=2,
+            allow_nan=False
+        )
+
         self._write(target, text)
+
         return target
 
     def domain_path_for(self, document_id: str) -> Path:

@@ -1,0 +1,2795 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Collective Bargaining Intelligence — Level 3",
+  "description": "Proposed v2.0 canonical business output. Source references resolve to sources; empty arrays alone do not establish absence. Approval for benchmarking is derived from verified records plus policy, not an extraction success flag. Effective_until is exclusive when explicitly known. Null means unknown or not stated, with quality status distinguishing not found and not applicable.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "agreement_metadata": {
+      "type": "object",
+      "properties": {
+        "agreement_id": {
+          "type": "string"
+        },
+        "agreement_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_type": {
+          "enum": [
+            "collective_agreement",
+            "interest_arbitration_award",
+            "grievance_arbitration_award",
+            "memorandum_of_agreement",
+            "draft_agreement",
+            "other",
+            "unknown"
+          ]
+        },
+        "employer_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employer_normalized_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employer_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "union_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "union_normalized_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "union_local_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "province": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "municipality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subsector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "department": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "expiry_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "document_dated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "ratification_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "union_ratification_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "employer_ratification_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total_pages": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_document": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "agreement_id",
+        "agreement_name",
+        "document_type",
+        "employer_name",
+        "employer_normalized_name",
+        "employer_type",
+        "union_name",
+        "union_normalized_name",
+        "union_local_number",
+        "country",
+        "province",
+        "municipality",
+        "region",
+        "sector",
+        "subsector",
+        "department",
+        "position",
+        "effective_date",
+        "expiry_date",
+        "document_dated",
+        "ratification_date",
+        "union_ratification_date",
+        "employer_ratification_date",
+        "currency",
+        "total_pages",
+        "source_document",
+        "field_sources"
+      ],
+      "additionalProperties": false
+    },
+    "document_version": {
+      "type": "object",
+      "properties": {
+        "version_id": {
+          "type": "string"
+        },
+        "previous_version_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related_agreement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_registry_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reuse_permission_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "version_id",
+        "previous_version_id",
+        "related_agreement_ids",
+        "source_url",
+        "source_registry_id",
+        "content_sha256",
+        "collected_at",
+        "last_checked_at",
+        "reuse_permission_status",
+        "visibility"
+      ],
+      "additionalProperties": false
+    },
+    "bargaining_unit": {
+      "type": "object",
+      "properties": {
+        "unit_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "employment_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "job_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "unit_id",
+        "description",
+        "inclusions",
+        "exclusions",
+        "employment_types",
+        "job_groups",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    },
+    "job_classifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/classification"
+      }
+    },
+    "wages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wage"
+      }
+    },
+    "wage_adjustments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/adjustment"
+      }
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/benefit"
+      }
+    },
+    "pension_and_retirement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pension"
+      }
+    },
+    "leave_entitlements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/leave"
+      }
+    },
+    "vacation_entitlements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vacation"
+      }
+    },
+    "premiums_and_allowances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/premium"
+      }
+    },
+    "overtime": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/overtime"
+      }
+    },
+    "workplace_provisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workplace"
+      }
+    },
+    "supplemental_agreements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/supplement"
+      }
+    },
+    "arbitration_award": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "award_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "award_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "case_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "arbitrator_or_board": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "issue": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "disposition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "binding_order_summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "affected_agreement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "award_type",
+            "award_date",
+            "case_reference",
+            "arbitrator_or_board",
+            "issue",
+            "disposition",
+            "binding_order_summary",
+            "affected_agreement_ids",
+            "source_refs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "contractual_clauses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clause"
+      }
+    },
+    "source_tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "quality_validation": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "needs_review",
+            "unverified",
+            "failed"
+          ]
+        },
+        "fields_requiring_review": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "category_status": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "verified",
+              "unverified",
+              "needs_review",
+              "not_found",
+              "not_applicable",
+              "conflict"
+            ]
+          }
+        },
+        "extraction_diagnostics": {
+          "type": "object",
+          "description": "Original internal extraction report, not independent verification. Optional for older V2.0 outputs. Diagnostic payloads retain internal source identifiers, not canonical source references. Missing diagnostics mean unknown, not zero. Upstream details and rejected candidate payloads are diagnostic only.",
+          "properties": {
+            "source_page_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accepted_record_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "approved_record_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "records_requiring_review": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scalar_fields_requiring_review": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "recovered_record_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejected_record_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "schema_failure_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evidence_failure_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "llm_calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cached_chunks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "input_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_critical_fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pages_processed": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "suspect_numeric_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "rejected_records": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "failed_chunks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "clause_coverage": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "table_coverage": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "duplicate_printed_clause_numbers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "validation_status": {
+              "type": "string"
+            },
+            "requires_manual_review": {
+              "type": "boolean"
+            },
+            "generation_status": {
+              "enum": [
+                "partial",
+                "completed"
+              ]
+            },
+            "overall_status": {
+              "enum": [
+                "incomplete",
+                "requires_review",
+                "automated_checks_passed"
+              ]
+            },
+            "upstream_quality_status": {
+              "type": "string"
+            },
+            "source_pdf_available": {
+              "type": "boolean"
+            },
+            "category_coverage": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "conflicting",
+                  "extracted",
+                  "requires_verification",
+                  "not_extracted",
+                  "not_found"
+                ]
+              }
+            },
+            "upstream_quality_details": {
+              "type": "object"
+            },
+            "model": {
+              "type": "string"
+            },
+            "estimated_cost_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "stage_timings_seconds": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "status",
+        "fields_requiring_review",
+        "issues",
+        "category_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "extraction_diagnostics": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "overall_status": {
+                        "enum": [
+                          "incomplete",
+                          "requires_review"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "overall_status"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "generation_status": {
+                        "const": "partial"
+                      }
+                    },
+                    "required": [
+                      "generation_status"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "upstream_quality_status": {
+                        "not": {
+                          "const": "passed"
+                        }
+                      }
+                    },
+                    "required": [
+                      "upstream_quality_status"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "requires_manual_review": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "requires_manual_review"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "source_pdf_available": {
+                        "const": false
+                      }
+                    },
+                    "required": [
+                      "source_pdf_available"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "rejected_record_count": {
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "rejected_record_count"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "failed_chunks": {
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "failed_chunks"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "rejected_records": {
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "rejected_records"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "missing_critical_fields": {
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "missing_critical_fields"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "conflicts": {
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "conflicts"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "extraction_diagnostics"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "needs_review",
+                  "failed"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "agreement_metadata",
+    "document_version",
+    "bargaining_unit",
+    "job_classifications",
+    "wages",
+    "wage_adjustments",
+    "benefits",
+    "pension_and_retirement",
+    "leave_entitlements",
+    "vacation_entitlements",
+    "premiums_and_allowances",
+    "overtime",
+    "workplace_provisions",
+    "supplemental_agreements",
+    "arbitration_award",
+    "contractual_clauses",
+    "source_tables",
+    "sources",
+    "quality_validation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "properties": {
+        "classification_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "job_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "employment_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "applies_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "classification_ids",
+        "job_groups",
+        "employment_types",
+        "applies_to"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "clause_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "block_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "table_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "column": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "row",
+                "column"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source_id",
+        "clause_id",
+        "page_start",
+        "page_end",
+        "block_ids",
+        "table_id",
+        "cell",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "measure": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "period_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "unit",
+        "period_value",
+        "period_unit",
+        "basis",
+        "raw_text"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "classification_id": {
+          "type": "string"
+        },
+        "job_title": {
+          "type": "string"
+        },
+        "normalized_job_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "department": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pay_grade": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employment_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "classification_status": {
+          "enum": [
+            "active",
+            "historical",
+            "future",
+            "unknown"
+          ]
+        },
+        "replaced_by_classification_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "classification_id",
+        "job_title",
+        "normalized_job_title",
+        "job_group",
+        "department",
+        "job_code",
+        "pay_grade",
+        "employment_type",
+        "effective_date",
+        "effective_until",
+        "classification_status",
+        "replaced_by_classification_id",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "wage": {
+      "type": "object",
+      "properties": {
+        "classification_id": {
+          "type": "string"
+        },
+        "pay_step": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimum_service_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_service_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rate_unit": {
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "biweekly",
+            "month",
+            "year",
+            "other",
+            null
+          ]
+        },
+        "rate_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "settlement_status": {
+          "enum": [
+            "settled",
+            "proposed",
+            "not_settled",
+            "unknown"
+          ]
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "classification_id",
+        "pay_step",
+        "minimum_service_value",
+        "minimum_service_unit",
+        "rate",
+        "rate_unit",
+        "rate_text",
+        "currency",
+        "settlement_status",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "adjustment": {
+      "type": "object",
+      "properties": {
+        "adjustment_type": {
+          "enum": [
+            "general_increase",
+            "market_adjustment",
+            "cola",
+            "step_progression",
+            "pay_equity",
+            "lump_sum",
+            "retroactive",
+            "other"
+          ]
+        },
+        "adjustment_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "adjustment_amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rate_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calculation_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compounding": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "settlement_status": {
+          "enum": [
+            "settled",
+            "proposed",
+            "not_settled",
+            "unknown"
+          ]
+        },
+        "sequence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "adjustment_type",
+        "adjustment_percentage",
+        "adjustment_amount",
+        "rate_unit",
+        "currency",
+        "calculation_basis",
+        "compounding",
+        "settlement_status",
+        "sequence",
+        "summary",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "benefit": {
+      "type": "object",
+      "properties": {
+        "benefit_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "coverage_amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "coverage_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_period_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "coverage_period_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deductible": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "per_visit_limit": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "employer_premium_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "employee_premium_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dependent_coverage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "benefit_name",
+        "category",
+        "coverage_amount",
+        "coverage_percentage",
+        "currency",
+        "coverage_period_value",
+        "coverage_period_unit",
+        "limit_type",
+        "coverage_basis",
+        "deductible",
+        "per_visit_limit",
+        "employer_premium_percentage",
+        "employee_premium_percentage",
+        "dependent_coverage",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "benefit_name": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "benefit_name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verification_status": {
+                "const": "needs_review"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "leave": {
+      "type": "object",
+      "properties": {
+        "leave_type": {
+          "type": "string"
+        },
+        "paid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entitlement": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "entitlement_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "period_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimum_service_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_service_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "salary_replacement_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maximum_top_up_weeks": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "carryover": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "leave_type",
+        "paid",
+        "entitlement",
+        "entitlement_unit",
+        "period_value",
+        "period_unit",
+        "minimum_service_value",
+        "minimum_service_unit",
+        "salary_replacement_percentage",
+        "maximum_top_up_weeks",
+        "carryover",
+        "proration",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "vacation": {
+      "type": "object",
+      "properties": {
+        "service_band": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimum_service_years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maximum_service_years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "entitlement": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "entitlement_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vacation_pay_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "paid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "period_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carryover": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "service_band",
+        "minimum_service_years",
+        "maximum_service_years",
+        "entitlement",
+        "entitlement_unit",
+        "vacation_pay_percentage",
+        "paid",
+        "period_unit",
+        "carryover",
+        "proration",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "premium": {
+      "type": "object",
+      "properties": {
+        "premium_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "multiplier": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rate_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calculation_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "premium_type",
+        "category",
+        "amount",
+        "percentage",
+        "multiplier",
+        "currency",
+        "rate_unit",
+        "calculation_basis",
+        "summary",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "premium_type": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "premium_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verification_status": {
+                "const": "needs_review"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "overtime": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "multiplier": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "threshold_hours": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "threshold_period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimum_paid_hours": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bank_limit_hours": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "multiplier",
+        "threshold_hours",
+        "threshold_period",
+        "minimum_paid_hours",
+        "bank_limit_hours",
+        "summary",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "pension": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "plan_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employee_contribution_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "employer_contribution_percentage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_age": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_service_years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additional_measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "plan_name",
+        "employee_contribution_percentage",
+        "employer_contribution_percentage",
+        "minimum_age",
+        "minimum_service_years",
+        "summary",
+        "additional_measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "workplace": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "working_conditions",
+            "hours_of_work",
+            "staffing_and_workload",
+            "seniority_and_promotion",
+            "job_security",
+            "grievance_and_arbitration",
+            "health_and_safety",
+            "union_rights",
+            "management_rights",
+            "training_and_development",
+            "probation",
+            "discipline",
+            "contract_duration",
+            "other_provisions"
+          ]
+        },
+        "topic": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "topic",
+        "summary",
+        "measures",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "supplement": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "document_dated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "affected_clauses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supplement_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exceptions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs_review",
+            "not_found",
+            "not_applicable",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "document_dated",
+        "affected_clauses",
+        "summary",
+        "supplement_type",
+        "record_id",
+        "scope",
+        "effective_date",
+        "effective_until",
+        "effective_date_rule",
+        "eligibility",
+        "conditions",
+        "exceptions",
+        "source_refs",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "clause": {
+      "type": "object",
+      "properties": {
+        "clause_id": {
+          "type": "string"
+        },
+        "article_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "article_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clause_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "article",
+            "clause",
+            "schedule",
+            "appendix",
+            "supplement",
+            "award_order",
+            "other"
+          ]
+        },
+        "parent_clause_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_text": {
+          "type": "string"
+        },
+        "page_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "table_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "clause_id",
+        "article_number",
+        "article_title",
+        "clause_number",
+        "kind",
+        "parent_clause_id",
+        "original_text",
+        "page_start",
+        "page_end",
+        "table_ids"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "table_id": {
+          "type": "string"
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clause_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requires_review": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "table_id",
+        "page_number",
+        "clause_id",
+        "artifact_ref",
+        "requires_review"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "record_id",
+        "field",
+        "reason",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

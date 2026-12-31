@@ -16,7 +16,11 @@ from app.services.domain_validator import Rejection, validate
 from app.services.extraction_quality import build_report
 from app.services.llm_client import DomainExtractionError, FatalModelError, OpenAIClient, TruncatedOutput
 from app.services.source_index import SourceError, SourceIndex, build_index
-from app.services.wage_extractor import WageParse, extract_wages
+from app.services.wage_extractor import (
+    WageParse,
+    extract_wages,
+    build_wage_cell_index,
+)
 
 logger = logging.getLogger(__name__)
 __all__ = ["DomainExtractionError", "DomainExtractor"]
@@ -27,12 +31,38 @@ class _Run:
 
     def __init__(self, index: SourceIndex) -> None:
         self.index = index
+        self.wage_cell_index: dict | None = None
         self.accepted: list[tuple[str, dict]] = []
         self.rejected: list[dict] = []
         self.warnings: list[str] = []
         self.failed: list[dict] = []
         self.processed: set[str] = set()
-        self.usage = {"llm_calls": 0, "cached_chunks": 0, "input_tokens": 0, "output_tokens": 0}
+        self.usage = {
+            "llm_calls": 0,
+            "cached_chunks": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
+
+    def check(
+        self, candidate: dict, chunk: Chunk | None = None
+    ) -> Rejection | None:
+        try:
+            allowed = chunk.unit_ids if chunk else None
+            primary = {u.sid for u in chunk.primary} if chunk else None
+
+            record = validate(
+                self.index,
+                candidate,
+                allowed,
+                primary,
+                wage_cell_index=self.wage_cell_index,
+            )
+        except Rejection as rejection:
+            return rejection
+
+        self.accepted.append((candidate["category"], record))
+        return None
 
     def check(self, candidate: dict, chunk: Chunk | None = None) -> Rejection | None:
         try:
@@ -67,6 +97,10 @@ class DomainExtractor:
 
         mark = perf_counter()
         wages = extract_wages(index) if self.settings.enable_wage_parser else WageParse()
+
+        if self.settings.enable_wage_parser:
+            run.wage_cell_index = build_wage_cell_index(wages)
+
         run.warnings.extend(wages.warnings)
         for candidate in wages.candidates:
             rejection = run.check(candidate)

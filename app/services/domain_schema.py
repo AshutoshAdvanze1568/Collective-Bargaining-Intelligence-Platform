@@ -53,46 +53,56 @@ class Job(Extensible):
 
 
 class Wage(Extensible):
-    """One stated rate per title, step and effective date. Never calculate a rate."""
+    """One stated monetary rate per title, step and effective period."""
 
     classification_id: str | None = None
     job_title: str = Field(min_length=1)
     wage_year: StrictInt | None = Field(default=None, ge=1900, le=2200)
     effective_date: date | None = None
+    effective_until: date | None = None
     rate: FiniteFloat = Field(ge=0)
+    rate_text: str | None = None
     rate_unit: RateUnit | None = None
     currency: str | None = None
     pay_step: str | None = None
     pay_grade: str | None = None
     job_code: str | None = None
 
-
 class Period(Extensible):
     value: FiniteFloat | None = Field(default=None, gt=0)
     unit: str | None = None
 
+class Measure(Extensible):
+    """A stated quantitative contractual measure."""
+
+    metric: str = Field(min_length=1)
+    value: FiniteFloat | None = None
+    unit: str | None = None
 
 class Provision(Extensible):
-    """A contractual provision: topic, short factual summary, conditions and exceptions."""
+    """A contractual provision with quantitative measures and conditions."""
 
     category: str = Field(min_length=1)
+    topic: str | None = None
     summary: str | None = None
     conditions: list[str] | None = None
     exceptions: list[str] | None = None
     eligibility: str | None = None
+    applies_to: str | None = None
     effective_date: date | None = None
+    effective_until: date | None = None
     time_limit_value: FiniteFloat | None = Field(default=None, ge=0)
     time_limit_unit: str | None = None
-
+    measures: list[Measure] | None = None
 
 class WageAdjustment(Provision):
-    """A negotiated increase or adjustment, not an actual salary."""
+    """A stated compensation change, not an existing salary or base-rate ratio."""
 
     adjustment_percentage: FiniteFloat | None = None
     adjustment_amount: FiniteFloat | None = None
     rate_unit: RateUnit | None = None
     applies_to: str | None = None
-
+    effective_until: date | None = None
 
 class Premium(Provision):
     """A premium or allowance such as shift, standby or clothing."""

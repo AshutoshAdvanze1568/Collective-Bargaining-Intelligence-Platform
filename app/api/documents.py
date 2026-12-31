@@ -141,7 +141,7 @@ def download_structured(
 def rerun_structured(
     document_id: str,
     authorize_level3_processing: bool = Form(False, description="Authorize sending agreement text to OpenAI."),
-    replace: bool = Form(False, description="Replace existing Level 3 output; the old file is kept."),
+    replace: bool = Form(False,     description="Replace existing Level 3 output with the newly generated canonical V2.0 JSON. No backup copy is retained."),
     storage: StorageService = Depends(get_storage),
     factory: ExtractorFactory = Depends(get_extractor_factory)
 ) -> dict[str, Any]:
